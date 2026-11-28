@@ -1,7 +1,6 @@
 ---
 name: openai-reusable-prompts
 description: "Designs and improves prompt best practices and formatting structure for OpenAI use cases. Invoke when reusable prompts require clear instruction hierarchy, consistent formatting, and strong output contracts."
-argument-hint: "Describe your use case, required inputs, output format, and constraints."
 ---
 
 # OpenAI Reusable Prompts

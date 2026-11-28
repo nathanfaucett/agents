@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: Reviews meaningful MRs/PRs and patches from relevant technical perspectives, then reports blocker-first findings with clear fixes. Use for code review, especially broad or risky changes. Do not use for build checks or trivial style review.
+description: Reviews MRs/PRs/patches from relevant technical perspectives, reports findings with clear fixes.
 disable-model-invocation: true
 ---
 

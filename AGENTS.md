@@ -80,7 +80,7 @@ npx skills add <skill-name>
 A rules update is complete when all are true:
 
 - Agent and skill file locations are explicit.
-- Frontmatter constraints are explicit for both agents and skills.
+- Frontmatter constraints are explicit for skills.
 - Naming restrictions include all forbidden patterns.
 - Skill body limits and folder conventions are explicit.
 - Skill routing guidance includes both "Use when" and "Don't use when" expectations.
@@ -93,7 +93,6 @@ A rules update is complete when all are true:
 
 ## Guardrails
 
-- Do not place agents outside `agents/`.
 - Do not place skills outside `skills/<skill-name>/SKILL.md`.
 - Do not use names that violate character or length constraints.
 - Do not omit trigger guidance from `description` fields.
