@@ -7,7 +7,7 @@ description: Makes fast local yes/no, choice, and scoring decisions with Ollama 
 
 Use a local decision model to turn available evidence into a discrete answer with a confidence value. This lets the agent resolve routine judgments without free-form generation or unnecessary questions.
 
-Requires Ollama 0.40.4 or newer and a model with the `decision` capability. Default model: `laya`.
+Requires Ollama 0.40.4 or newer and a model with the `decision` capability. Default model: `d3`.
 
 ## Use when
 
@@ -33,7 +33,7 @@ Negative examples: choose a new architecture, explain a failure, or approve data
    - **Yes/no** for a binary judgment.
    - **Choice** for mutually exclusive labels. Give each label a clear description.
    - **Score** for an ordered scale. List levels from lowest to highest.
-3. Run `ollama run laya` with the input on stdin. Combine related questions in one call.
+3. Run `ollama run d3` with the input on stdin. Combine related questions in one call.
 4. Check that each answer is supported by the input and has usable confidence. A confidence value is not proof.
 5. Apply the answer to the current task. If confidence is low or answers conflict, gather more context; ask the user only when the remaining ambiguity requires their intent or approval.
 
@@ -43,19 +43,19 @@ Expected output: one row per question containing its answer and confidence. Scor
 
 ```bash
 # Yes/no
-ollama run laya --ask "Is a refund being requested?" < ticket.txt
+ollama run d3 --ask "Is a refund being requested?" < ticket.txt
 
 # Choice
-ollama run laya --ask "Which team?" \
+ollama run d3 --ask "Which team?" \
   --choice billing="Payments and refunds" \
   --choice technical="Software problems" < ticket.txt
 
 # Score (levels ordered low to high)
-ollama run laya --ask "How urgent?" \
+ollama run d3 --ask "How urgent?" \
   --level "Routine" --level "Soon" --level "Immediate" < ticket.txt
 
 # Multiple questions in one call
-ollama run laya \
+ollama run d3 \
   --ask "Is a refund being requested?" \
   --ask "Which team?" --choice billing="Payments" --choice technical="Bugs" \
   --ask "How urgent?" --level "Routine" --level "Soon" --level "Immediate" \

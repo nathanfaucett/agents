@@ -22,6 +22,7 @@ Without a target, compare the branch with the default branch.
 - Findings need a project-relative location, evidence, impact, and a clear fix when available.
 - Design findings require a concrete simpler path, and verify the change's intent aligns with the project's overall goals; otherwise, use Open Questions for missing or misaligned intent.
 - Omit unverified concerns, empty sections, and cosmetic comments.
+- Check if the change is fixing the root cause of a problem or just a symptom; if the latter, report the root cause and suggest a fix.
 
 ## Use when
 
